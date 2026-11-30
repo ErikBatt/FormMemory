@@ -1,0 +1,146 @@
+/* Streamlit owns widget colors, status palettes, and table chrome in config.toml. */
+[data-testid="stMain"] {
+    --fm-ink: #203B59;
+    --fm-muted: #707070;
+    --fm-muted-on-tint: #606060;
+    --fm-manila: #F1E8D5;
+    --fm-paper: #FFFFFF;
+    --fm-sage: #E3EBE4;
+    --fm-inset: #FAF6ED;
+    --fm-section-padding: clamp(0.875rem, 2vw, 1.375rem);
+    --fm-section-radius: 0.5rem;
+}
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 1.75rem;
+    padding-inline: clamp(1rem, 4.5vw, 4rem);
+}
+
+.st-key-workspace_header {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #D8DDE1;
+}
+
+.st-key-workspace_header h1 {
+    padding: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.12;
+}
+
+/* Keep the title and tagline in normal flow within the header. */
+.st-key-workspace_header [data-testid="stMarkdownContainer"] {
+    margin-bottom: 0;
+}
+
+.st-key-workspace_header [data-testid="stMarkdown"] p {
+    margin: 0.75rem 0 0.375rem;
+    color: var(--fm-muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+.st-key-workspace_footer {
+    padding-top: 0.5rem;
+}
+
+:is(.st-key-workspace_footer, .st-key-workflow_review) [data-testid="stCaptionContainer"] {
+    color: var(--fm-muted);
+    opacity: 1;
+}
+
+:is(.st-key-workflow_intake, .st-key-workflow_review, .st-key-workflow_preview) {
+    padding: var(--fm-section-padding);
+    border-radius: var(--fm-section-radius);
+}
+
+.st-key-workflow_intake { background-color: var(--fm-manila); }
+.st-key-workflow_review { background-color: var(--fm-paper); }
+.st-key-workflow_preview { background-color: var(--fm-sage); }
+
+:is(.st-key-workflow_intake, .st-key-workflow_preview) [data-testid="stCaptionContainer"] {
+    color: var(--fm-muted-on-tint);
+    opacity: 1;
+}
+
+.st-key-workflow_review + .st-key-workflow_preview,
+.st-key-workflow_intake + .st-key-workflow_review {
+    margin-top: 0.25rem;
+}
+
+/* Keep focus legible even when a widget sits on a tinted surface. */
+[data-testid="stMain"] :is(button, input:not([type="file"]), textarea, summary, a[href]):focus-visible {
+    outline: 2px solid var(--fm-ink);
+    outline-offset: 2px;
+}
+
+/* Style the actual native drop targets. Decorative pseudo-elements do not intercept input. */
+.st-key-workflow_intake [data-testid="stFileUploaderDropzone"] {
+    min-height: 224px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px dashed #76736C;
+    background-color: var(--fm-inset);
+    text-align: center;
+}
+
+.st-key-workflow_intake [data-testid="stFileUploaderDropzone"]::before,
+.st-key-workflow_intake [data-testid="stFileUploaderDropzone"]::after {
+    display: block;
+    flex: 0 0 auto;
+    pointer-events: none;
+}
+
+.st-key-workflow_intake [data-testid="stFileUploaderDropzone"]::before {
+    content: "";
+    order: -2;
+    height: 49px;
+    background-color: var(--fm-ink);
+}
+
+:is(.st-key-source_upload, [class*="st-key-source_upload-"]) [data-testid="stFileUploaderDropzone"]::before {
+    width: 62px;
+    border-radius: 7px;
+    clip-path: polygon(0 5%, 35% 5%, 44% 22%, 100% 22%, 100% 98%, 0 98%);
+}
+
+:is(.st-key-target_upload, [class*="st-key-target_upload-"]) [data-testid="stFileUploaderDropzone"]::before {
+    width: 43px;
+    /* Outline and three printed lines, drawn in one shape. */
+    clip-path: path(evenodd, "M5 0H38Q43 0 43 5V44Q43 49 38 49H5Q0 49 0 44V5Q0 0 5 0Z M5 3H38Q40 3 40 5V44Q40 46 38 46H5Q3 46 3 44V5Q3 3 5 3Z M11 14H32V16H11Z M11 23H32V25H11Z M11 32H32V34H11Z");
+}
+
+.st-key-workflow_intake [data-testid="stFileUploaderDropzone"]::after {
+    order: -1;
+    font-weight: 600;
+}
+
+:is(.st-key-source_upload, [class*="st-key-source_upload-"]) [data-testid="stFileUploaderDropzone"]::after {
+    content: "Drop existing documents here.";
+}
+
+:is(.st-key-target_upload, [class*="st-key-target_upload-"]) [data-testid="stFileUploaderDropzone"]::after {
+    content: "Drop a blank form here.";
+}
+
+.st-key-workflow_intake [data-testid="stFileUploaderDropzone"] > div:has([data-testid="stFileUploaderDropzoneInstructions"]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+/* Size the display box only. Preview pixels and the downloadable PDF are unchanged. */
+.st-key-workflow_preview [data-testid="stFullScreenFrame"] > div,
+.st-key-workflow_preview :is([data-testid="stImage"], [data-testid="stImageContainer"], [data-testid="stImageCaption"]) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.st-key-workflow_preview [data-testid="stImage"] img {
+    max-inline-size: 100%;
+    height: auto;
+}

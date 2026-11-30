@@ -1,0 +1,13 @@
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+secrets.toml
+/secrets/
+*.key
+/data/
+*.sqlite3
+*.sqlite3-*
+/output/
+/tmp/pdfs/

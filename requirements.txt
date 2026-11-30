@@ -1,0 +1,7 @@
+streamlit==1.67.0
+pypdf==7.2.0
+pypdfium2==5.15.2
+# Rebuilds the fictional PDF fixture.
+reportlab==5.1.2
+openai==3.60.0
+pydantic==2.14.4

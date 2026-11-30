@@ -1,0 +1,26 @@
+[server]
+address = "127.0.0.1"
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#203B59"
+backgroundColor = "#F8F9FA"
+secondaryBackgroundColor = "#EEF0F2"
+textColor = "#202020"
+font = "sans serif"
+baseRadius = "0.5rem"
+buttonRadius = "0.4375rem"
+borderColor = "#D8DDE1"
+dataframeBorderColor = "#E2E5E8"
+dataframeHeaderBackgroundColor = "#F1F3F4"
+yellowBackgroundColor = "#FFF3CC"
+yellowTextColor = "#70500F"
