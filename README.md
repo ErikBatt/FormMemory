@@ -4,7 +4,7 @@ Building a persistent business memory layer for AI adoption
 Upload what you already have. Complete what you need.
 
 **[Read the three-page Product Brief](docs/PRODUCT_BRIEF.pdf)**  
-**Demonstration video** · Owner recording pending. [Recording outline](docs/VIDEO_OUTLINE.md)
+**[Watch the demonstration video](https://www.youtube.com/watch?v=3B4cM70WlCQ)**
 
 Small teams often have the information a form asks for somewhere in an old PDF. Finding it again takes work, and similar records can contain different answers. FormMemory keeps source-backed facts in local profiles so a new form can reuse what the business already knows.
 
